@@ -1,5 +1,7 @@
 :- consult(canierias).
 
+:- set_test_options([format(log)]).
+
 :- begin_tests(canierias).
 
 test(precio_codo) :-
