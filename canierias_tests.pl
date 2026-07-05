@@ -43,4 +43,25 @@ test(puedo_enchufar_canieria_con_pieza, nondet) :-
 test(puedo_enchufar_canieria_con_canieria, nondet) :-
   puedoEnchufar([codo(azul), canio(1, rojo)], [canilla(triangular, rojo, 1)]).
 
+test(puedo_enchufar_extremo_izquierdo_a_la_izquierda, nondet):-
+  puedoEnchufar(extremo(izquierdo, rojo), codo(rojo)).
+
+test(no_puedo_enchufar_extremo_izquierdo_a_la_derecha, fail):-
+  puedoEnchufar(codo(rojo), extremo(izquierdo, rojo)).
+
+test(no_puedo_enchufar_extremo_derecho_a_la_izquierda, fail):-
+  puedoEnchufar(extremo(derecho, rojo), codo(rojo)).
+
+test(puedo_enchufar_extremo_derecho_a_la_derecha, nondet):-
+  puedoEnchufar(codo(rojo), extremo(derecho, rojo)).
+
+test(canieria_de_una_pieza_siempre_esta_bien_armada, nondet):-
+  canieriaBienArmada([codo(rojo)]).
+
+test(canieria_con_piezas_enchufables_esta_bien_armada, nondet):-
+  canieriaBienArmada([codo(rojo), codo(rojo)]).
+
+test(canieria_con_piezas_no_enchufables_no_esta_bien_armada, fail):-
+  canieriaBienArmada([codo(azul), extremo(izquierdo, rojo), codo(negro)]).
+
 :- end_tests(canierias).
